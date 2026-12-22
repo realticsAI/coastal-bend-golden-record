@@ -1,0 +1,13 @@
+target/
+*.class
+*.jar
+*.log
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+data/goldenrecords.*
+data/goldenrecords.*.db
+*.mv.db
+*.trace.db
