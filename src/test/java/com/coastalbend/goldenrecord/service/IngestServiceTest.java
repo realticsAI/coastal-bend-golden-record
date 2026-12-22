@@ -11,6 +11,7 @@ import org.springframework.test.annotation.DirtiesContext;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -100,7 +101,7 @@ public class IngestServiceTest {
             ingestService.ingestPage("coastal-bend", loadPage(i));
         }
 
-        var worklist = recordRepo.findWorklist("coastal-bend", "GSD");
+        List<GoldenRecord> worklist = recordRepo.findWorklist("coastal-bend", "GSD");
         for (GoldenRecord r : worklist) {
             assertFalse(r.getOutreachOptOut());
             assertEquals("active", r.getEnrollmentStatus());
@@ -116,7 +117,7 @@ public class IngestServiceTest {
             ingestService.ingestPage("coastal-bend", loadPage(i));
         }
 
-        var worklist = recordRepo.findWorklist("coastal-bend", "GSD");
+        List<GoldenRecord> worklist = recordRepo.findWorklist("coastal-bend", "GSD");
         assertFalse(worklist.isEmpty());
 
         for (int i = 1; i < worklist.size(); i++) {
